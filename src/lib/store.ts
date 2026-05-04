@@ -205,34 +205,4 @@ export function getMonthLabel(month: string): string {
   return new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(date);
 }
 
-// Seed demo data
-export function seedDemoData() {
-  if (getTransactions().length > 0) return;
-  const now = new Date();
-  const cm = getCurrentMonth();
-  const pm = (() => { const d = new Date(now.getFullYear(), now.getMonth() - 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; })();
-  const demoTxs: Omit<Transaction, 'id' | 'createdAt'>[] = [
-    { description: 'Salário', amount: 8500, type: 'income', category: 'sal', date: `${cm}-05`, recurring: true, recurringPeriod: 'monthly' },
-    { description: 'Projeto Freelance', amount: 3200, type: 'income', category: 'free', date: `${cm}-10` },
-    { description: 'Dividendos', amount: 450, type: 'income', category: 'inv', date: `${cm}-15` },
-    { description: 'Aluguel', amount: 2200, type: 'expense', category: 'housing', date: `${cm}-01`, recurring: true, recurringPeriod: 'monthly' },
-    { description: 'Supermercado', amount: 850, type: 'expense', category: 'food', date: `${cm}-03` },
-    { description: 'Gasolina', amount: 280, type: 'expense', category: 'transport', date: `${cm}-04` },
-    { description: 'Netflix + Spotify', amount: 65, type: 'expense', category: 'subscriptions', date: `${cm}-05`, recurring: true, recurringPeriod: 'monthly' },
-    { description: 'Academia', amount: 120, type: 'expense', category: 'health', date: `${cm}-05`, recurring: true, recurringPeriod: 'monthly' },
-    { description: 'Restaurante', amount: 185, type: 'expense', category: 'food', date: `${cm}-08` },
-    { description: 'Curso Online', amount: 97, type: 'expense', category: 'education', date: `${cm}-12` },
-    { description: 'Conta de Luz', amount: 220, type: 'expense', category: 'bills', date: `${cm}-15` },
-    { description: 'Cinema', amount: 60, type: 'expense', category: 'entertainment', date: `${cm}-18` },
-    { description: 'Roupas', amount: 350, type: 'expense', category: 'shopping', date: `${cm}-20` },
-    // Previous month
-    { description: 'Salário', amount: 8500, type: 'income', category: 'sal', date: `${pm}-05` },
-    { description: 'Freelance', amount: 1800, type: 'income', category: 'free', date: `${pm}-12` },
-    { description: 'Aluguel', amount: 2200, type: 'expense', category: 'housing', date: `${pm}-01` },
-    { description: 'Supermercado', amount: 920, type: 'expense', category: 'food', date: `${pm}-05` },
-    { description: 'Gasolina', amount: 310, type: 'expense', category: 'transport', date: `${pm}-07` },
-    { description: 'Conta de Internet', amount: 130, type: 'expense', category: 'bills', date: `${pm}-10` },
-    { description: 'Jantar fora', amount: 150, type: 'expense', category: 'food', date: `${pm}-14` },
-  ];
-  demoTxs.forEach(t => addTransaction(t));
-}
+

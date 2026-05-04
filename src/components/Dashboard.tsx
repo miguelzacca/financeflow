@@ -15,7 +15,6 @@ export default function Dashboard() {
   const [catBreakdown, setCatBreakdown] = useState<{ category: string; icon: string; color: string; amount: number; percentage: number }[]>([]);
 
   useEffect(() => {
-    store.seedDemoData();
     setSummary(store.getMonthSummary(month));
     setRecent(store.getMonthTransactions(month).slice(0, 8));
     setTrend(store.getLast6MonthsTrend());
